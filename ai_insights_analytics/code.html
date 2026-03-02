@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LifeOS - Insights &amp; Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#5048e5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121121",
+                        "card-dark": "#1d1c26",
+                        "text-secondary": "#9f9eb7",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hide for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col antialiased selection:bg-primary/30">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-white/10 px-4 py-3 flex items-center justify-between">
+<button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white">Insights &amp; Analytics</h1>
+<button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">calendar_month</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-24">
+<!-- Productivity Trends Section -->
+<section class="px-4 pt-6 pb-2">
+<div class="flex items-end justify-between mb-4">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Productivity Trends</h2>
+<p class="text-sm text-text-secondary mt-1">Weekly Focus Score</p>
+</div>
+<div class="text-right">
+<span class="block text-3xl font-bold text-primary">88%</span>
+<div class="flex items-center justify-end gap-1 text-emerald-500 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+12%</span>
+</div>
+</div>
+</div>
+<!-- Chart Container -->
+<div class="bg-white dark:bg-card-dark rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-white/5">
+<div class="h-48 w-full relative">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-dashed border-gray-200 dark:border-white/10 w-full h-0"></div>
+<div class="border-t border-dashed border-gray-200 dark:border-white/10 w-full h-0"></div>
+<div class="border-t border-dashed border-gray-200 dark:border-white/10 w-full h-0"></div>
+<div class="border-t border-dashed border-gray-200 dark:border-white/10 w-full h-0"></div>
+</div>
+<!-- Area Chart SVG -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="gradientArea" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#5048e5" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#5048e5" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Path -->
+<path d="M0,80 C10,75 15,60 25,65 C35,70 40,40 50,30 C60,20 65,45 75,40 C85,35 90,20 100,25 V100 H0 Z" fill="url(#gradientArea)"></path>
+<path d="M0,80 C10,75 15,60 25,65 C35,70 40,40 50,30 C60,20 65,45 75,40 C85,35 90,20 100,25" fill="none" stroke="#5048e5" stroke-linecap="round" stroke-width="2"></path>
+<!-- Dots on peaks -->
+<circle class="fill-white dark:fill-card-dark stroke-primary stroke-2" cx="50" cy="30" r="3"></circle>
+<circle class="fill-white dark:fill-card-dark stroke-primary stroke-2" cx="100" cy="25" r="3"></circle>
+</svg>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex justify-between mt-4 text-xs font-medium text-text-secondary">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</section>
+<!-- Secondary Metrics Grid -->
+<section class="px-4 py-4 grid grid-cols-2 gap-4">
+<!-- Mood Consistency (Heatmap style) -->
+<div class="bg-white dark:bg-card-dark rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-white/5 flex flex-col">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white">Mood</h3>
+<span class="material-symbols-outlined text-text-secondary text-lg">sentiment_satisfied</span>
+</div>
+<div class="flex-1 flex flex-col justify-center gap-2">
+<div class="flex justify-between gap-1">
+<div class="h-8 w-full rounded-md bg-primary/20"></div>
+<div class="h-8 w-full rounded-md bg-primary/40"></div>
+<div class="h-8 w-full rounded-md bg-primary/80"></div>
+<div class="h-8 w-full rounded-md bg-primary"></div>
+</div>
+<div class="flex justify-between gap-1">
+<div class="h-8 w-full rounded-md bg-primary/60"></div>
+<div class="h-8 w-full rounded-md bg-primary/30"></div>
+<div class="h-8 w-full rounded-md bg-primary/90"></div>
+<div class="h-8 w-full rounded-md bg-primary/50"></div>
+</div>
+<div class="flex justify-between items-center mt-2 text-xs text-text-secondary">
+<span>Consistent</span>
+<span class="font-bold text-slate-900 dark:text-white">High</span>
+</div>
+</div>
+</div>
+<!-- Spending Categories (Donut Chart representation) -->
+<div class="bg-white dark:bg-card-dark rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-white/5 flex flex-col">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white">Spending</h3>
+<span class="material-symbols-outlined text-text-secondary text-lg">pie_chart</span>
+</div>
+<div class="flex-1 flex items-center justify-center relative">
+<!-- Simple SVG Donut -->
+<svg class="w-20 h-20 rotate-[-90deg]" viewbox="0 0 36 36">
+<!-- Background Circle -->
+<path class="text-gray-200 dark:text-white/10" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+<!-- Segment 1 (Primary) -->
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="60, 100" stroke-width="4"></path>
+<!-- Segment 2 (Secondary accent) -->
+<path class="text-cyan-400" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="20, 100" stroke-dashoffset="-60" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="text-[10px] text-text-secondary">Total</span>
+<span class="text-xs font-bold text-slate-900 dark:text-white">$420</span>
+</div>
+</div>
+</div>
+</section>
+<!-- LifeOS AI Tip -->
+<section class="px-4 py-2">
+<div class="relative bg-background-dark dark:bg-card-dark rounded-2xl p-5 border border-[#22D3EE] shadow-[0_0_15px_-3px_rgba(34,211,238,0.2)] overflow-hidden">
+<!-- Decorative background glow -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-[#22D3EE]/10 rounded-full blur-2xl"></div>
+<div class="flex items-start gap-3 relative z-10">
+<div class="bg-[#22D3EE]/10 p-2 rounded-lg shrink-0">
+<span class="material-symbols-outlined text-[#22D3EE]">auto_awesome</span>
+</div>
+<div>
+<h3 class="text-[#22D3EE] font-bold text-sm mb-1 uppercase tracking-wider">LifeOS Insight</h3>
+<p class="text-slate-900 dark:text-white text-sm leading-relaxed">
+                            Your focus peaks on <span class="text-[#22D3EE] font-medium">Tuesday mornings</span>. Consider moving your deep work sessions to 9 AM - 11 AM to maximize output.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Detailed Breakdown List -->
+<section class="px-4 py-6">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Breakdowns</h2>
+<div class="space-y-3">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-card-dark border border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400">
+<span class="material-symbols-outlined text-[20px]">work</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Work Sessions</p>
+<p class="text-xs text-text-secondary">24h 30m total</p>
+</div>
+</div>
+<span class="text-sm font-medium text-slate-900 dark:text-white">32%</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-card-dark border border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Study Time</p>
+<p class="text-xs text-text-secondary">18h 15m total</p>
+</div>
+</div>
+<span class="text-sm font-medium text-slate-900 dark:text-white">28%</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-card-dark border border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400">
+<span class="material-symbols-outlined text-[20px]">fitness_center</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Health &amp; Fitness</p>
+<p class="text-xs text-text-secondary">5h 45m total</p>
+</div>
+</div>
+<span class="text-sm font-medium text-slate-900 dark:text-white">12%</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full bg-background-light dark:bg-card-dark border-t border-gray-200 dark:border-white/5 pb-5 pt-2 px-6 z-50">
+<div class="flex justify-between items-center">
+<!-- Home -->
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors text-[24px]">home</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-primary transition-colors">Home</span>
+</a>
+<!-- Planner -->
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors text-[24px]">calendar_today</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-primary transition-colors">Planner</span>
+</a>
+<!-- Insights (Active) -->
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="bg-primary/20 dark:bg-primary/20 px-4 py-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[24px] font-variation-settings-'FILL'1">bar_chart</span>
+</div>
+<span class="text-[10px] font-bold text-primary">Insights</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary transition-colors text-[24px]">person</span>
+<span class="text-[10px] font-medium text-text-secondary group-hover:text-primary transition-colors">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

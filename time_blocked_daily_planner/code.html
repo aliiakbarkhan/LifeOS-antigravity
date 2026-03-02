@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LifeOS - Daily Planner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#5048e5",
+                        "primary-foreground": "#ffffff",
+                        "background-light": "#f8f9fc", // Slightly cool off-white for modern feel
+                        "background-dark": "#0f172a", // Deep blue-slate dark mode
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",
+                        "text-light": "#1e293b",
+                        "text-dark": "#f1f5f9",
+                        "text-muted-light": "#64748b",
+                        "text-muted-dark": "#94a3b8",
+                        "accent-purple": "#8b5cf6",
+                        "accent-blue": "#3b82f6",
+                        "accent-emerald": "#10b981",
+                        "accent-rose": "#f43f5e",
+                        "accent-amber": "#f59e0b",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        lg: "1rem",
+                        xl: "1.5rem",
+                        full: "9999px",
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(80, 72, 229, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom Scrollbar for hidden horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark min-h-screen flex flex-col antialiased selection:bg-primary selection:text-white">
+<!-- Header Section -->
+<header class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-5 pt-12 pb-4">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Today</h1>
+<p class="text-sm font-medium text-text-muted-light dark:text-text-muted-dark">Wednesday, Oct 25</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-accent-purple p-[2px]">
+<div class="w-full h-full rounded-full border-2 border-white dark:border-background-dark bg-cover bg-center" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAoBZSgjCR4bHRqHcZ_zoY8Xy23Q8Yf11-FbcF596dJMjAolvHqdoRhOj4d-EQKjwM0K8aKJJ2EQT-g8_7A77ke5Uk7sJ-kpBym7XFAGQf90py3bfwY_JmIRxBUTvNchV57XWvtFOiCzw4H9nd_Eaq7MyDt-Bdnr2QyJQILjFo1jTZ0tJJ-EL-Gg_vLB7OobWTXDqxic4vRBwrfMhI2RlQ156aWu1hvxFX5-zlV4BmvH0JUoPfRPMn-HfIMnMedUgHrmfeN-wlhwky_');"></div>
+</div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-accent-emerald border-2 border-white dark:border-background-dark rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Weekly Date Strip -->
+<div class="flex justify-between items-center gap-2 overflow-x-auto no-scrollbar py-1">
+<button class="group flex flex-col items-center justify-center min-w-[3.5rem] h-[4.5rem] rounded-2xl bg-transparent hover:bg-white dark:hover:bg-slate-800 transition-colors">
+<span class="text-xs font-medium text-text-muted-light dark:text-text-muted-dark mb-1">M</span>
+<span class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-primary dark:group-hover:text-primary">23</span>
+</button>
+<button class="group flex flex-col items-center justify-center min-w-[3.5rem] h-[4.5rem] rounded-2xl bg-transparent hover:bg-white dark:hover:bg-slate-800 transition-colors">
+<span class="text-xs font-medium text-text-muted-light dark:text-text-muted-dark mb-1">T</span>
+<span class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-primary dark:group-hover:text-primary">24</span>
+</button>
+<!-- Active Day -->
+<button class="flex flex-col items-center justify-center min-w-[3.5rem] h-[4.5rem] rounded-2xl bg-primary text-white shadow-glow transform scale-105 transition-transform">
+<span class="text-xs font-medium text-white/80 mb-1">W</span>
+<span class="text-lg font-bold">25</span>
+<div class="w-1 h-1 rounded-full bg-white mt-1"></div>
+</button>
+<button class="group flex flex-col items-center justify-center min-w-[3.5rem] h-[4.5rem] rounded-2xl bg-transparent hover:bg-white dark:hover:bg-slate-800 transition-colors">
+<span class="text-xs font-medium text-text-muted-light dark:text-text-muted-dark mb-1">T</span>
+<span class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-primary dark:group-hover:text-primary">26</span>
+</button>
+<button class="group flex flex-col items-center justify-center min-w-[3.5rem] h-[4.5rem] rounded-2xl bg-transparent hover:bg-white dark:hover:bg-slate-800 transition-colors">
+<span class="text-xs font-medium text-text-muted-light dark:text-text-muted-dark mb-1">F</span>
+<span class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-primary dark:group-hover:text-primary">27</span>
+</button>
+<button class="group flex flex-col items-center justify-center min-w-[3.5rem] h-[4.5rem] rounded-2xl bg-transparent hover:bg-white dark:hover:bg-slate-800 transition-colors">
+<span class="text-xs font-medium text-text-muted-light dark:text-text-muted-dark mb-1">S</span>
+<span class="text-lg font-semibold text-text-muted-light dark:text-slate-500">28</span>
+</button>
+</div>
+</header>
+<!-- Main Content: Time Blocked List -->
+<main class="flex-1 px-5 py-6 pb-24 space-y-4">
+<!-- Current/Active Task -->
+<div class="relative pl-4">
+<!-- Timeline Line -->
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+<!-- Timeline Indicator -->
+<div class="absolute -left-[5px] top-6 w-3 h-3 rounded-full border-[3px] border-primary bg-background-light dark:bg-background-dark z-10"></div>
+<div class="flex gap-4 mb-2">
+<div class="w-14 pt-3 flex flex-col items-end shrink-0">
+<span class="text-xs font-bold text-primary">09:00</span>
+<span class="text-[10px] text-text-muted-light dark:text-text-muted-dark">AM</span>
+</div>
+<div class="flex-1 bg-card-light dark:bg-card-dark rounded-2xl p-4 shadow-soft border-l-4 border-primary dark:border-primary relative overflow-hidden group">
+<!-- Background abstract pattern -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-8 -mt-8 pointer-events-none"></div>
+<div class="flex justify-between items-start mb-2 relative z-10">
+<div class="flex items-center gap-2">
+<div class="px-2 py-0.5 rounded-md bg-primary/10 dark:bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider">
+                                Deep Work
+                            </div>
+<div class="px-2 py-0.5 rounded-md bg-accent-rose/10 dark:bg-accent-rose/20 text-accent-rose text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">priority_high</span> High
+                            </div>
+</div>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1 relative z-10">Thesis Research</h3>
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark mb-3 line-clamp-1 relative z-10">Gather sources for chapter 3 and outline main arguments.</p>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white dark:border-card-dark bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[8px] font-bold text-slate-500">JD</div>
+</div>
+<div class="flex items-center gap-1 text-xs text-text-muted-light dark:text-text-muted-dark">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>2h 00m</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-slate-100 dark:bg-slate-800">
+<div class="h-full bg-primary w-1/3"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Task -->
+<div class="relative pl-4">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+<div class="flex gap-4 mb-2">
+<div class="w-14 pt-3 flex flex-col items-end shrink-0">
+<span class="text-xs font-semibold text-slate-500 dark:text-slate-400">11:30</span>
+<span class="text-[10px] text-text-muted-light dark:text-text-muted-dark">AM</span>
+</div>
+<div class="flex-1 bg-white dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-700/50 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<div class="px-2 py-0.5 rounded-md bg-accent-emerald/10 dark:bg-accent-emerald/20 text-accent-emerald text-[10px] font-bold uppercase tracking-wider">
+                            Health
+                        </div>
+<div class="text-xs font-medium text-slate-400">1h 15m</div>
+</div>
+<h3 class="text-base font-semibold text-slate-700 dark:text-slate-200 mb-0.5">Gym Session</h3>
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark">Upper body focus &amp; cardio.</p>
+</div>
+</div>
+</div>
+<!-- Upcoming Task -->
+<div class="relative pl-4">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+<div class="flex gap-4 mb-2">
+<div class="w-14 pt-3 flex flex-col items-end shrink-0">
+<span class="text-xs font-semibold text-slate-500 dark:text-slate-400">01:00</span>
+<span class="text-[10px] text-text-muted-light dark:text-text-muted-dark">PM</span>
+</div>
+<div class="flex-1 bg-white dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-700/50 hover:shadow-md transition-shadow opacity-90">
+<div class="flex justify-between items-start mb-2">
+<div class="px-2 py-0.5 rounded-md bg-accent-amber/10 dark:bg-accent-amber/20 text-accent-amber text-[10px] font-bold uppercase tracking-wider">
+                            Personal
+                        </div>
+<div class="text-xs font-medium text-slate-400">45m</div>
+</div>
+<h3 class="text-base font-semibold text-slate-700 dark:text-slate-200 mb-0.5">Lunch with Sarah</h3>
+<div class="flex items-center gap-1.5 text-sm text-text-muted-light dark:text-text-muted-dark mt-2">
+<span class="material-symbols-outlined text-[16px] text-slate-400">location_on</span>
+<span>Green Leaf Cafe</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Task -->
+<div class="relative pl-4">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+<div class="flex gap-4 mb-2">
+<div class="w-14 pt-3 flex flex-col items-end shrink-0">
+<span class="text-xs font-semibold text-slate-500 dark:text-slate-400">02:00</span>
+<span class="text-[10px] text-text-muted-light dark:text-text-muted-dark">PM</span>
+</div>
+<div class="flex-1 bg-white dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-100 dark:border-slate-700/50 hover:shadow-md transition-shadow opacity-80">
+<div class="flex justify-between items-start mb-2">
+<div class="px-2 py-0.5 rounded-md bg-primary/10 dark:bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider">
+                            Work
+                        </div>
+<div class="text-xs font-medium text-slate-400">1h 00m</div>
+</div>
+<h3 class="text-base font-semibold text-slate-700 dark:text-slate-200 mb-0.5">Team Sync</h3>
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark">Weekly progress review on Zoom.</p>
+<div class="flex -space-x-2 mt-3">
+<div class="w-6 h-6 rounded-full border-2 border-white dark:border-card-dark bg-cover bg-center" data-alt="Team member 1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDI2VtExdW2weYhUcgzc44YSTPY4tnzglGexwcyUJbt3KItAFcC0Z-kUEJ2uYKnUuGEZG_t06Dl4ZA3GloicGNdmChWHaONdTE4kAAGkKHtdZvAiAk9tlpJp554bJi7LPTDQY1OgrmXVYOzKfR0KOtqJwQORpNYOw3biyfOyfPBJpqvfQ6sMC0kIbXW4I7ah5XjRD8TCowcRJB1JsICgabROGvLW0fphxWJnl7r9Vv4hnlKlTgnXaq_XStuS5ePVype7RPgI7ORlUIB');"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white dark:border-card-dark bg-cover bg-center" data-alt="Team member 2" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3xozXEgUHmbFLKM0pT1KvWMAqcgGG3rBxn-KngseI0IcZi_dwSMMXiuW6Vbsn6u82VTDvPO2Svb1yWedFAoCdSXqYKXv3iLBJp0jVYh6Ml4wJ27as21Ecr4tlad7mk0XA80cy8sZWPkVZkiKQWqxe5_YY3LQxGw8ugkD0VFHacCZ0gbCaAf46ws9QE77iFyB5W1e78OuohrcN96HsFw5X4EZcbh7RB2oW12wRCP_3pPf0YRk8A5URvMoJG8ziPt7GrfhnTzOEncOL');"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white dark:border-card-dark bg-slate-100 dark:bg-slate-600 flex items-center justify-center text-[8px] font-bold text-slate-500">+2</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty Slot Example -->
+<div class="relative pl-4 opacity-50 hover:opacity-100 transition-opacity">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+<div class="flex gap-4 items-center">
+<div class="w-14 flex flex-col items-end shrink-0">
+<span class="text-xs font-medium text-slate-400">03:30</span>
+</div>
+<div class="flex-1 h-0 border-t border-dashed border-slate-300 dark:border-slate-600"></div>
+<button class="w-8 h-8 rounded-full border border-dashed border-slate-400 text-slate-400 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-5 bottom-24 z-30 w-14 h-14 rounded-full bg-primary shadow-glow hover:bg-primary/90 text-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<!-- Bottom Navigation Bar (Modified from list) -->
+<div class="fixed bottom-0 w-full z-40 bg-white/90 dark:bg-background-dark/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 pb-5 pt-3 px-6">
+<div class="flex justify-between items-center max-w-lg mx-auto">
+<a class="flex flex-col items-center justify-center gap-1 text-primary w-16" href="#">
+<span class="material-symbols-outlined text-[26px]">calendar_today</span>
+<span class="text-[10px] font-medium">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 w-16" href="#">
+<span class="material-symbols-outlined text-[26px]">check_box</span>
+<span class="text-[10px] font-medium">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 w-16" href="#">
+<span class="material-symbols-outlined text-[26px]">favorite</span>
+<span class="text-[10px] font-medium">Habits</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 w-16" href="#">
+<span class="material-symbols-outlined text-[26px]">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</div>
+</body></html>
